@@ -26,7 +26,7 @@ function sourceFiles(dir) {
   return out;
 }
 
-test("Cinema declares the Wave 3A surface contract", () => {
+test("Cinema declares its surface contract", () => {
   const route = read("src/app/api/manifest/route.ts");
   const yaml = read("youeye-app.yaml");
   const types = read("src/lib/types/index.ts");
