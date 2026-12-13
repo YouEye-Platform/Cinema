@@ -83,10 +83,10 @@ export async function verifySession(token: string): Promise<SessionPayload | nul
  *
  * @param appId — optional app ID override. When called from a server
  *   component or route handler (Node.js runtime), the module-level
- *   `_cookieName` set by `initSession()` in middleware (Edge runtime)
- *   may be empty because the two runtimes don't share module state.
+ *   `_cookieName` set by `initSession()` in the proxy may be empty:
+ *   the proxy is a bundle of its own and need not share module state.
  *   Passing `appId` here guarantees the correct cookie is read without
- *   depending on cross-runtime global state.
+ *   depending on that global state.
  */
 export async function getSession(appId?: string): Promise<SessionPayload | null> {
   const cookieStore = await cookies();

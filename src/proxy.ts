@@ -1,9 +1,9 @@
-import { createCanvasMiddleware } from "@/lib/middleware";
+import { createCanvasProxy } from "@/lib/proxy";
 import { initSession } from "@/lib/auth";
 
 initSession("ye-cinema");
 
-export const middleware = createCanvasMiddleware({
+export const proxy = createCanvasProxy({
   appId: "ye-cinema",
   publicRoutes: ["/api/shared/", "/shared/", "/embed/card/", "/embed/timeline/", "/embed/widget/"],
 });

@@ -31,10 +31,11 @@ export function generateThemeStyle(cssVariables: string | null): string | null {
 }
 
 /**
- * Returns a blocking inline script that detects system color scheme preference
- * and sets the appropriate class on <html>. Must be injected in <head> to avoid FOUC.
- * Only needed when themeMode is "system".
+ * A blocking inline script for <head> (no flash of the other look), only while the person's look is System: the
+ * device's light or dark, followed from then on. The follower is kept as `window.__youeyeThemeFollow`, so the
+ * account menu's choice of Light or Dark can stop it (`applyThemeMode`). Only the `dark`/`light` class changes; the
+ * page's other classes stay.
  */
 export function generateSystemThemeScript(): string {
-  return `(function(){try{var d=document.documentElement;var m=window.matchMedia('(prefers-color-scheme:dark)');function u(){d.className=m.matches?'dark':'light'}u();m.addEventListener('change',u)}catch(e){}})()`;
+  return `(function(){try{var d=document.documentElement;var m=window.matchMedia('(prefers-color-scheme:dark)');function u(){d.classList.remove('dark','light');d.classList.add(m.matches?'dark':'light')}u();m.addEventListener('change',u);window.__youeyeThemeFollow={query:m,put:u}}catch(e){}})()`;
 }
