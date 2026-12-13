@@ -10,6 +10,17 @@ export async function GET(request: NextRequest) {
   const state = searchParams.get("state");
   const storedState = request.cookies.get("cinema-oauth-state")?.value;
 
+  // YouEye ID said no: the person may not use this app (the owner took the access away or never gave it), or they
+  // didn't allow it. Starting the sign-in again would only get the same answer, over and over: show why instead.
+  // Only for the answer to this browser's own sign-in (its state): a link from elsewhere starts a sign-in.
+  if (searchParams.has("error") && state && state === storedState) {
+    const externalUrl = process.env.CINEMA_EXTERNAL_URL || `${request.nextUrl.protocol}//${request.nextUrl.host}`;
+    const response = NextResponse.redirect(`${externalUrl.replace(/\/$/, "")}/no-access`);
+    response.cookies.delete("cinema-oauth-state");
+    response.cookies.delete("cinema-oauth-redirect");
+    return response;
+  }
+
   if (!code || !state || state !== storedState) {
     return NextResponse.redirect(new URL("/api/auth/sso", request.url));
   }

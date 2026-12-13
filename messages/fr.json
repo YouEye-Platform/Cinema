@@ -26,7 +26,6 @@
     "m89dd748442c1": "Applications",
     "m7db20897053b": "Personnes",
     "m3a78695388b3": "Accueil",
-    "m7fb5995bca43": "Menu du compte",
     "m3313b27c5473": "Fermer le panneau du compte",
     "m7e1b0d5641f2": "Compte",
     "m7d9eb7acb13e": "Fermer",
@@ -36,8 +35,6 @@
     "m2d8e7167eaf1": "Liste des applications YouEye",
     "m22614ace1aef": "Lanceur",
     "m0525f011a69f": "Lanceur YouEye",
-    "mefb52e7172b7": "Thème",
-    "m48f0d3d397d4": "Déconnexion",
     "m569ca49f4aaf": "Installer",
     "m1eba1ff7d374": "Ajoutez à l’écran d’accueil pour un accès rapide",
     "m48845bff334a": "Ignorer",
@@ -128,7 +125,6 @@
     "m2883221765c2": "Aucune liste",
     "meff2ec588be1": "Liste à voir",
     "m117a7e8ecce4": "Voir tous les résultats",
-    "greeting": "Bonjour, {name} !",
     "ma09859aca45c": "via JustWatch",
     "mca62d5e073f5": "TV",
     "m2e0443d163f9": "Cinema nécessite une connexion pour parcourir les films et séries.",
@@ -139,7 +135,6 @@
     "m30a3f7d4dc3f": "enregistrée dans les paramètres",
     "mb5a4a4be1916": "depuis l’environnement",
     "md033fe3dbc88": "Région TMDB",
-    "mda645334193e": "Paramètres de l’application",
     "mdbcd5e7bb7a0": "Clair",
     "m60acc53f13a5": "Sombre",
     "m0286249762f7": "Automatique",
@@ -232,7 +227,10 @@
     "uxScrollCollectionLeft": "Faire défiler {title} vers la gauche",
     "uxScrollCollectionRight": "Faire défiler {title} vers la droite",
     "uxInTheSpotlight": "À la une",
-    "uxArtworkUnavailable": "Image indisponible"
+    "uxArtworkUnavailable": "Image indisponible",
+    "m07f517343e8f": "Cinema ne peut pas vous connecter",
+    "mb04152b57d59": "Votre compte n’a pas accès à Cinema, ou vous n’avez pas autorisé Cinema à vous connecter. Demandez l’accès à la personne qui gère cet appareil, ou réessayez.",
+    "m7a9470bc1c1b": "Aller au tableau de bord"
   },
   "app": {
     "name": "Cinema",
@@ -240,22 +238,14 @@
   },
   "shell": {
     "navLabel": "Principale",
-    "home": "Accueil",
     "apps": "Apps",
-    "timeline": "Chronologie",
     "you": "Vous",
     "youWithUnread": "Vous, {count, plural, one {# notification non lue} other {# notifications non lues}}",
     "close": "Fermer",
-    "admin": "Administrateur",
-    "notifications": "Notifications",
-    "settings": "Réglages",
-    "appSettings": "Réglages de l'app",
-    "theme": "Thème",
-    "themeLight": "Clair",
-    "themeDark": "Sombre",
-    "themeSystem": "Système",
-    "signOut": "Déconnexion",
     "appList": "Liste des apps",
-    "appListUnavailable": "La liste des apps est indisponible pour le moment."
+    "appListUnavailable": "La liste des apps est indisponible pour le moment.",
+    "accountUnavailable": "Le menu de votre compte est indisponible pour le moment.",
+    "home": "Accueil",
+    "signOut": "Déconnexion"
   }
 }

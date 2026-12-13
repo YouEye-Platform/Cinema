@@ -26,7 +26,6 @@
     "m89dd748442c1": "Apps",
     "m7db20897053b": "Personen",
     "m3a78695388b3": "Startseite",
-    "m7fb5995bca43": "Kontomenü",
     "m3313b27c5473": "Kontobereich schließen",
     "m7e1b0d5641f2": "Konto",
     "m7d9eb7acb13e": "Schließen",
@@ -36,8 +35,6 @@
     "m2d8e7167eaf1": "YouEye-App-Übersicht",
     "m22614ace1aef": "Schnellstart",
     "m0525f011a69f": "YouEye-Schnellstart",
-    "mefb52e7172b7": "Thema",
-    "m48f0d3d397d4": "Abmelden",
     "m569ca49f4aaf": "Installieren",
     "m1eba1ff7d374": "Für schnellen Zugriff zum Startbildschirm hinzufügen",
     "m48845bff334a": "Verwerfen",
@@ -128,7 +125,6 @@
     "m2883221765c2": "Keine Merklisten",
     "meff2ec588be1": "Merkliste",
     "m117a7e8ecce4": "Alle Ergebnisse ansehen",
-    "greeting": "Hallo, {name}!",
     "ma09859aca45c": "über JustWatch",
     "mca62d5e073f5": "TV",
     "m2e0443d163f9": "Cinema benötigt eine Verbindung, um Filme und Serien anzuzeigen.",
@@ -139,7 +135,6 @@
     "m30a3f7d4dc3f": "in den Einstellungen gespeichert",
     "mb5a4a4be1916": "aus der Umgebung",
     "md033fe3dbc88": "TMDB-Region",
-    "mda645334193e": "App-Einstellungen",
     "mdbcd5e7bb7a0": "Hell",
     "m60acc53f13a5": "Dunkel",
     "m0286249762f7": "Automatisch",
@@ -232,7 +227,10 @@
     "uxScrollCollectionLeft": "{title} nach links scrollen",
     "uxScrollCollectionRight": "{title} nach rechts scrollen",
     "uxInTheSpotlight": "Im Rampenlicht",
-    "uxArtworkUnavailable": "Bild nicht verfügbar"
+    "uxArtworkUnavailable": "Bild nicht verfügbar",
+    "m07f517343e8f": "Cinema kann dich nicht anmelden",
+    "mb04152b57d59": "Dein Konto hat keinen Zugriff auf Cinema, oder du hast Cinema die Anmeldung nicht erlaubt. Bitte die Person, die dieses Gerät verwaltet, um Zugriff, oder versuche es erneut.",
+    "m7a9470bc1c1b": "Zum Dashboard"
   },
   "app": {
     "name": "Cinema",
@@ -240,22 +238,14 @@
   },
   "shell": {
     "navLabel": "Hauptnavigation",
-    "home": "Start",
     "apps": "Apps",
-    "timeline": "Zeitleiste",
     "you": "Du",
     "youWithUnread": "Du, {count, plural, one {# ungelesene Benachrichtigung} other {# ungelesene Benachrichtigungen}}",
     "close": "Schließen",
-    "admin": "Administrator",
-    "notifications": "Benachrichtigungen",
-    "settings": "Einstellungen",
-    "appSettings": "App-Einstellungen",
-    "theme": "Thema",
-    "themeLight": "Hell",
-    "themeDark": "Dunkel",
-    "themeSystem": "System",
-    "signOut": "Abmelden",
     "appList": "App-Liste",
-    "appListUnavailable": "Die App-Liste ist gerade nicht erreichbar."
+    "appListUnavailable": "Die App-Liste ist gerade nicht erreichbar.",
+    "accountUnavailable": "Dein Kontomenü ist gerade nicht erreichbar.",
+    "home": "Start",
+    "signOut": "Abmelden"
   }
 }
