@@ -6,12 +6,11 @@ import { LocaleRefresh } from "@/components/locale-refresh";
  * Root Layout — Cinema App
  */
 
-import { InstallBanner } from "@/components/pwa/install-banner";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import "./globals.css";
-import { getSession } from "@/lib/auth";
+import { getPageSession } from "@/lib/auth/page-session";
 import { createApiClient } from "@/lib/api";
 import {
   getThemeCSSVariables,
@@ -19,8 +18,6 @@ import {
   generateThemeStyle,
   generateSystemThemeScript,
 } from "@/lib/theme";
-import { CinemaHeader } from "@/components/layout/cinema-header";
-import { LaunchRequirementsBanner } from "@/components/launch-requirements-banner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const translateInterface = await getInterfaceTranslations("interface");
@@ -43,21 +40,22 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * The root layout: the page itself, its look and its language, for every route. The header (and the phone's bar)
+ * is the app pages' own (`(app)/layout.tsx`): the embeds (`/embed/…`) are outside that group, so the server sends
+ * them without it and without the overlay frames its buttons load.
+ */
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getSession("ye-cinema").catch(() => null);
+  const session = await getPageSession("ye-cinema").catch(() => null);
 
   const api = createApiClient("ye-cinema");
   let headerConfig = null;
-  let launchRequirements = null;
   if (session) {
-    [headerConfig, launchRequirements] = await Promise.all([
-      api.fetchHeaderConfig(session.userId),
-      api.getLaunchRequirements(session.userId),
-    ]);
+    headerConfig = await api.fetchHeaderConfig(session.userId);
   }
 
   const cssVariables = getThemeCSSVariables(headerConfig);
@@ -86,10 +84,7 @@ export default async function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <LocaleRefresh locale={locale} endpoint="/api/locale" />
-          {session && <CinemaHeader />}
-          {session && <LaunchRequirementsBanner appName="Cinema" requirements={launchRequirements} />}
-          <main>{children}</main>
-          <InstallBanner appName="Cinema" />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

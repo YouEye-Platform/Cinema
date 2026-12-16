@@ -87,9 +87,9 @@ test("every protected Next Image consumer bypasses the sessionless optimization 
     visit(tree);
   }
   for (const consumer of [
-    "app/movie/[id]/page.tsx", "app/tv/[id]/page.tsx", "app/tv/[id]/season/[num]/page.tsx",
-    "app/person/[id]/page.tsx", "app/watchlist/page.tsx", "app/watchlist/[id]/page.tsx",
-    "app/shared/[token]/page.tsx", "components/cinema/hero-section.tsx",
+    "app/(app)/movie/[id]/page.tsx", "app/(app)/tv/[id]/page.tsx", "app/(app)/tv/[id]/season/[num]/page.tsx",
+    "app/(app)/person/[id]/page.tsx", "app/(app)/watchlist/page.tsx", "app/(app)/watchlist/[id]/page.tsx",
+    "app/(app)/shared/[token]/page.tsx", "components/cinema/hero-section.tsx",
     "components/cinema/movie-card.tsx", "components/cinema/person-card.tsx",
     "components/layout/header-search.tsx",
   ]) assert.ok(checked.has(join(root, "src", consumer)), `Missing artwork consumer: ${consumer}`);
