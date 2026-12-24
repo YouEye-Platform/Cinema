@@ -1,10 +1,25 @@
-import { query } from "./client";
+import { query, withLock, type Query } from "./client";
 
-let migrated = false;
+// The setup's advisory lock in this app's own database ("Cine" in ASCII). Never change it:
+// an old and a new version of the app must take the same lock.
+const SETUP_LOCK = 0x43696e65;
 
-export async function runMigrations(): Promise<void> {
-  if (migrated) return;
+let setup: Promise<void> | null = null;
 
+/**
+ * Creates or completes the schema, once per process: requests that arrive together wait for
+ * the same setup. The lock covers another process, and a second copy of this module in this
+ * one. After a failure the next caller runs it again, so every statement must be repeatable.
+ */
+export function runMigrations(): Promise<void> {
+  setup ??= withLock(SETUP_LOCK, createSchema).catch((error) => {
+    setup = null;
+    throw error;
+  });
+  return setup;
+}
+
+async function createSchema(query: Query): Promise<void> {
   // TMDB response cache
   await query(`
     CREATE TABLE IF NOT EXISTS tmdb_cache (
@@ -76,21 +91,25 @@ export async function runMigrations(): Promise<void> {
       default_watchlist_id UUID REFERENCES watchlists(id) ON DELETE SET NULL
     )
   `);
-
-  migrated = true;
 }
 
 export async function ensureDefaultWatchlist(userId: string): Promise<void> {
+  if (await hasDefaultWatchlist(query, userId)) return;
+  // A person's first page asks for the watchlists more than once at the same moment.
+  await withLock(SETUP_LOCK, async (query) => {
+    if (await hasDefaultWatchlist(query, userId)) return;
+    await query(
+      `INSERT INTO watchlists (user_id, name, description, is_default)
+       VALUES ($1, 'My Watchlist', 'Your default watchlist', true)`,
+      [userId]
+    );
+  });
+}
+
+async function hasDefaultWatchlist(query: Query, userId: string): Promise<boolean> {
   const existing = await query(
     `SELECT id FROM watchlists WHERE user_id = $1 AND is_default = true LIMIT 1`,
     [userId]
   );
-  if (existing.rows.length === 0) {
-    await query(
-      `INSERT INTO watchlists (user_id, name, description, is_default)
-       VALUES ($1, 'My Watchlist', 'Your default watchlist', true)
-       ON CONFLICT DO NOTHING`,
-      [userId]
-    );
-  }
+  return existing.rows.length > 0;
 }
